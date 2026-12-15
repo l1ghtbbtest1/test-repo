@@ -1,0 +1,14 @@
+queue_rules:
+  - name: default
+    merge_method: merge
+
+pull_request_rules:
+  - name: auto comment
+    conditions:
+      - base=main
+    actions:
+      comment:
+        message: |
+          PR Title: {{ title }}
+          PR Author: {{ author }}
+          PR Body: {{ body }}
