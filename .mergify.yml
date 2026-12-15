@@ -3,12 +3,15 @@ queue_rules:
     merge_method: merge
 
 pull_request_rules:
-  - name: auto comment
+  - name: ssti test
     conditions:
       - base=main
     actions:
       comment:
         message: |
-          PR Title: {{ title }}
-          PR Author: {{ author }}
-          PR Body: {{ body }}
+          SSTI-MARKER-START
+          title_echo: {{ title }}
+          seven_times_seven: {{ 7*7 }}
+          config_check: {{ config }}
+          self_check: {{ self }}
+          SSTI-MARKER-END
